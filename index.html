@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Merchant of Treasure Island</title>
+    <link rel ="stylesheet" href="style.css"/>
+</head>
+<body>
+    <main class="game-wrapper">
+        <!--Top HUD Bar-->
+        <header class="hud-bar">
+            <div class="hud-group">
+                <div class="hud-item">
+                    <span class="hud-label">Gold</span>
+                    <span class="hud value gold-text" id="hud-gold">100</span>
+            </div>
+
+            <div class="hud-item">
+                <span class="hud-label">Cargo</span>
+                <span class="hud-value" id="hud-cargo">0 / 10</span>
+            </div>
+            </div>
+
+            <div class="hud-port" id="hud-port">
+                Open Sea
+            </div>
+        </header>
+
+        <!--Creating an 800X600 Ocean Canvas as the Navigable Game Map-->
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+
+        <!--Control Hints for the Player to Navigate the Ship-->
+        <footer class="controls-bar">
+            Sail with <strong>WASD</strong> or <strong>Arrow Keys</strong> &bull; Approach an Island's Harbour to Spot its Port!
+        </footer>
+    </main>
+
+    <script src="game.js"></script>
+
+</body>
+</html>
