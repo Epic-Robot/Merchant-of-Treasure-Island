@@ -73,7 +73,7 @@ const islands = [
     sandColor: "#ebd292",
     accentType: "palms"},
     
-    {name: "Skull Cove"
+    {name: "Skull Cove",
     x: 624,
     y: 445,
     radius: 50,
@@ -85,3 +85,63 @@ const islands = [
 ]
 
 //Adding Subtle Water Ripples that drift slowly across the ocean to make it look realistic
+const waterRipples = [];
+const rippleCount = 48;
+
+for (let i = 0; i < rippleCount; i++) {
+    waterRipples.push({
+        x: Math.random() * CANVAS_WIDTH,
+        y: Math.random() * CANVAS_HEIGHT,
+        width: 18 + Math.random() * 26,
+        speed: 10 + Math.random() * 14,
+        alpha: 0.12 + Math.random() * 0.16,
+        phase: Math.random() * Math.PI * 2
+    });
+}
+
+const wakeTrail = [];
+window.addEventListener("keydown", (Event) => {
+    const key = Event.key.toLowerCase();
+
+    if (key === "w" || key === "arrowUP") {
+        keys.up = true;
+        Event.preventDefault();
+    }else if (key === "s" || key === "arrowDOWN") {
+        keys.down = true;
+        Event.preventDefault();
+    }else if (key === "a" || key === "arrowLEFT") {
+        keys.left = true;
+        Event.preventDefault();
+    }else if (key === "d" || key === "arrowRIGHT") {
+        keys.right = true;
+        Event.preventDefault();
+    }
+
+});
+
+window.addEventListener("keyup", (Event) => {
+    const key = Event.key.toLowerCase();
+    if (key === "w" || key === "arrowUP") {
+        keys.up = false
+    } else if (key === "s" || key === "arrowDOWN") {
+        keys.down = false;
+    } else if (key =='d' || key === "arrowRIGHT") {
+        keys.right = false;
+    } else if (key === "a" || key === "arrowLEFT") {
+        keys.left = false;
+    }
+});
+
+// Angles during turning
+function moveTowardsAngle(current, target, maxStep) {
+    let diff = target - current;
+
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+if (Math.abs(diff) <= maxStep) {
+    return target;
+}
+return current + Mat.sign(diff) * maxStep;
+}
+
+
