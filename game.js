@@ -144,4 +144,24 @@ if (Math.abs(diff) <= maxStep) {
 return current + Mat.sign(diff) * maxStep;
 }
 
+function updatePlayer(dt) {
+    //Directional Inputs
+    let inputx = 0;
+    let inputy = 0;
+
+    if (keys.left) inputx -= 1;
+    if (keys.right) inputx += 1;
+    if (keys.up) inputy -= 1;
+    if (keys.down) inputy += 1;
+
+    //Adjusting diagonal movement so that the ship doesn't move faster diagonally
+    const inputLength = Math.hypot(inputx, inputy);
+    if (inputLength > 0) {
+        inputx /= inputLength;
+        inputy /= inputLength;
+        
+        player.vx += inputx*player.acceleration*dt;
+        player.vy += inputy*player.acceleration*dt;
+    }
+}
 
